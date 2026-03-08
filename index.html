@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Transformer - Day 27</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --accent: #8b5cf6;
+            --accent-2: #06b6d4;
+            --border: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .concept-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .concept-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .code-comment {
+            color: var(--text-secondary);
+        }
+
+        .result {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--accent-2);
+        }
+
+        .demo-area {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            min-height: 100px;
+        }
+
+        .user-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .badge-inactive {
+            background: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Data Transformer</h1>
+        <p class="subtitle">Day 27 - Modern JavaScript Patterns</p>
+    </header>
+
+    <div class="container">
+        <!-- 1. Destructuring -->
+        <div class="concept-card">
+            <h2 class="concept-title">1. Destructuring</h2>
+            <p>Extract values from objects and arrays cleanly.</p>
+
+            <div class="code-block">
+                <span class="code-comment">// Old way</span><br>
+                const name = user.name;<br>
+                const age = user.age;<br><br>
+                <span class="code-comment">// New way - destructuring</span><br>
+                const { name, age } = user;
+            </div>
+
+            <button class="btn" onclick="demoDestructuring()">Run Demo</button>
+            <div id="destructuringResult" class="demo-area"></div>
+        </div>
+
+        <!-- 2. Spread Operator -->
+        <div class="concept-card">
+            <h2 class="concept-title">2. Spread Operator (...)</h2>
+            <p>Copy arrays, merge objects, add items easily.</p>
+
+            <div class="code-block">
+                <span class="code-comment">// Copy array</span><br>
+                const newArray = [...oldArray];<br><br>
+                <span class="code-comment">// Add item</span><br>
+                const extended = [...array, newItem];<br><br>
+                <span class="code-comment">// Merge objects</span><br>
+                const merged = { ...obj1, ...obj2 };
+            </div>
+
+            <button class="btn" onclick="demoSpread()">Run Demo</button>
+            <div id="spreadResult" class="demo-area"></div>
+        </div>
+
+        <!-- 3. Array Methods -->
+        <div class="concept-card">
+            <h2 class="concept-title">3. Array Methods (map, filter, reduce)</h2>
+            <p>Transform data without loops.</p>
+
+            <div class="code-block">
+                <span class="code-comment">// map - transform each item</span><br>
+                const names = users.map(u => u.name);<br><br>
+                <span class="code-comment">// filter - keep matching items</span><br>
+                const active = users.filter(u => u.active);<br><br>
+                <span class="code-comment">// reduce - calculate total</span><br>
+                const total = users.reduce((sum, u) => sum + u.age, 0);
+            </div>
+
+            <button class="btn" onclick="demoMap()">map()</button>
+            <button class="btn btn-secondary" onclick="demoFilter()">filter()</button>
+            <button class="btn" onclick="demoReduce()">reduce()</button>
+            <div id="arrayResult" class="demo-area"></div>
+        </div>
+
+        <!-- 4. Real-World Example -->
+        <div class="concept-card">
+            <h2 class="concept-title">4. Real-World: User Management</h2>
+            <p>Combine all patterns in a practical example.</p>
+
+            <div class="code-block">
+                <span class="code-comment">// Process 100 users in 3 lines</span><br>
+                const activeUsers = users<br>
+                &nbsp;&nbsp;.filter(u => u.active)<br>
+                &nbsp;&nbsp;.map(u => ({ ...u, badge: 'Premium' }))<br>
+                &nbsp;&nbsp;.sort((a, b) => b.age - a.age);
+            </div>
+
+            <button class="btn" onclick="generateUsers()">Generate 50 Users</button>
+            <button class="btn btn-secondary" onclick="processUsers()">Process Data</button>
+            <div id="userResult" class="demo-area"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const sampleUser = {
+            name: 'Sarah Johnson',
+            age: 28,
+            email: 'sarah@example.com',
+            location: 'London',
+            active: true
+        };
+
+        let generatedUsers = [];
+
+        // 1. DESTRUCTURING DEMO
+        function demoDestructuring() {
+            // Old way (commented)
+            // const name = sampleUser.name;
+            // const age = sampleUser.age;
+
+            // New way - destructuring
+            const { name, age, email, location, active } = sampleUser;
+
+            // Nested destructuring
+            const user = {
+                profile: {
+                    firstName: 'John',
+                    lastName: 'Doe'
+                },
+                stats: {
+                    followers: 1500
+                }
+            };
+            const { profile: { firstName, lastName }, stats: { followers } } = user;
+
+            // Array destructuring
+            const colors = ['red', 'green', 'blue'];
+            const [primary, secondary, tertiary] = colors;
+
+            display('destructuringResult', `
+                <strong>Object destructuring:</strong><br>
+                Name: ${name}, Age: ${age}, Location: ${location}<br><br>
+                <strong>Nested destructuring:</strong><br>
+                ${firstName} ${lastName} has ${followers} followers<br><br>
+                <strong>Array destructuring:</strong><br>
+                Colors: ${primary}, ${secondary}, ${tertiary}
+            `);
+        }
+
+        // 2. SPREAD OPERATOR DEMO
+        function demoSpread() {
+            // Copy array
+            const original = [1, 2, 3];
+            const copy = [...original];
+            copy.push(4); // Doesn't affect original
+
+            // Merge arrays
+            const arr1 = [1, 2];
+            const arr2 = [3, 4];
+            const merged = [...arr1, ...arr2];
+
+            // Add to beginning
+            const withNewItem = ['new', ...original];
+
+            // Copy and update object
+            const updatedUser = { ...sampleUser, age: 29, premium: true };
+
+            display('spreadResult', `
+                <strong>Original:</strong> [${original}]<br>
+                <strong>Copy + new item:</strong> [${copy}]<br>
+                <strong>Merged arrays:</strong> [${merged}]<br>
+                <strong>Add to beginning:</strong> [${withNewItem}]<br><br>
+                <strong>Updated user (spread + override):</strong><br>
+                Age: ${updatedUser.age}, Premium: ${updatedUser.premium}
+            `);
+        }
+
+        // 3. ARRAY METHODS DEMO
+        const users = [
+            { name: 'Alice', age: 25, active: true, role: 'admin' },
+            { name: 'Bob', age: 30, active: false, role: 'user' },
+            { name: 'Carol', age: 35, active: true, role: 'user' },
+            { name: 'David', age: 28, active: true, role: 'moderator' },
+            { name: 'Eve', age: 22, active: false, role: 'user' }
+        ];
+
+        function demoMap() {
+            // Transform: get names only
+            const names = users.map(u => u.name);
+
+            // Transform: create new objects
+            const summaries = users.map(u => ({
+                label: `${u.name} (${u.age})`,
+                status: u.active ? 'Active' : 'Inactive'
+            }));
+
+            display('arrayResult', `
+                <strong>map() - Transform each item:</strong><br>
+                Names only: ${names.join(', ')}<br><br>
+                <strong>Transformed objects:</strong><br>
+                ${summaries.map(s => `• ${s.label}: ${s.status}`).join('<br>')}
+            `);
+        }
+
+        function demoFilter() {
+            // Keep only active users
+            const active = users.filter(u => u.active);
+
+            // Keep users over 25
+            const over25 = users.filter(u => u.age > 25);
+
+            // Combined: active admins
+            const activeAdmins = users.filter(u => u.active && u.role === 'admin');
+
+            display('arrayResult', `
+                <strong>filter() - Keep matching items:</strong><br>
+                Active users: ${active.map(u => u.name).join(', ')}<br>
+                Over 25: ${over25.map(u => u.name).join(', ')}<br>
+                Active admins: ${activeAdmins.map(u => u.name).join(', ') || 'None'}
+            `);
+        }
+
+        function demoReduce() {
+            // Calculate total age
+            const totalAge = users.reduce((sum, u) => sum + u.age, 0);
+            const averageAge = totalAge / users.length;
+
+            // Count by status
+            const statusCount = users.reduce((acc, u) => {
+                acc[u.active ? 'active' : 'inactive']++;
+                return acc;
+            }, { active: 0, inactive: 0 });
+
+            // Find oldest
+            const oldest = users.reduce((max, u) => u.age > max.age ? u : max);
+
+            display('arrayResult', `
+                <strong>reduce() - Calculate from array:</strong><br>
+                Total age: ${totalAge}, Average: ${averageAge.toFixed(1)}<br>
+                Active: ${statusCount.active}, Inactive: ${statusCount.inactive}<br>
+                Oldest user: ${oldest.name} (${oldest.age})
+            `);
+        }
+
+        // 4. REAL-WORLD EXAMPLE
+        function generateUsers() {
+            const firstNames = ['James', 'Maria', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Patricia', 'David', 'Elizabeth'];
+            const lastNames = ['Smith', 'Johnson', 'Brown', 'Taylor', 'Miller', 'Wilson', 'Moore', 'Anderson', 'Thomas', 'Jackson'];
+            const roles = ['user', 'user', 'user', 'moderator', 'admin'];
+
+            generatedUsers = Array.from({ length: 50 }, (_, i) => ({
+                id: i + 1,
+                name: `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`,
+                age: Math.floor(Math.random() * 40) + 20,
+                active: Math.random() > 0.3,
+                role: roles[Math.floor(Math.random() * roles.length)],
+                joinDate: new Date(2020 + Math.floor(Math.random() * 4), Math.floor(Math.random() * 12), 1).toISOString().split('T')[0]
+            }));
+
+            display('userResult', `
+                <strong>Generated 50 random users</strong><br>
+                Click "Process Data" to see advanced patterns in action!
+            `);
+        }
+
+        function processUsers() {
+            if (generatedUsers.length === 0) {
+                display('userResult', 'Click "Generate 50 Users" first!');
+                return;
+            }
+
+            // ADVANCED: Combine all patterns
+            const processed = generatedUsers
+                .filter(u => u.active)                    // Keep only active
+                .map(u => ({                              // Transform each
+                    ...u,                                  // Spread existing
+                    displayName: `${u.name} (${u.age})`,   // Add computed
+                    badge: u.role === 'admin' ? 'Admin' : u.role === 'moderator' ? 'Mod' : 'User'
+                }))
+                .sort((a, b) => b.age - a.age)            // Sort by age desc
+                .slice(0, 10);                            // Take top 10
+
+            // Calculate stats
+            const avgAge = generatedUsers.reduce((sum, u) => sum + u.age, 0) / generatedUsers.length;
+            const activeCount = generatedUsers.filter(u => u.active).length;
+
+            display('userResult', `
+                <strong>Processed ${processed.length} of ${generatedUsers.length} users</strong><br>
+                <span style="color: var(--text-secondary);">Active: ${activeCount} | Average age: ${avgAge.toFixed(1)}</span><br><br>
+                ${processed.map(u => `
+                    <div class="user-card">
+                        <div>
+                            <div class="user-name">${u.displayName}</div>
+                            <div class="user-meta">Joined: ${u.joinDate}</div>
+                        </div>
+                        <span class="badge ${u.badge === 'User' ? 'badge-inactive' : ''}">${u.badge}</span>
+                    </div>
+                `).join('')}
+            `);
+        }
+
+        // Helper
+        function display(elementId, html) {
+            document.getElementById(elementId).innerHTML = html;
+        }
+
+        // Auto-run first demo
+        window.onload = () => {
+            demoDestructuring();
+        };
+    </script>
+</body>
+
+</html>
